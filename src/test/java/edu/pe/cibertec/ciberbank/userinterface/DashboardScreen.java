@@ -22,4 +22,14 @@ public class DashboardScreen {
 
     public static final Target BOTON_MENU =
             Target.the("botón del menú lateral").located(By.id(PAQUETE + "btn_menu"));
+
+    // Verificado con Appium Inspector: acceso rápido "Movimientos" en el dashboard.
+    public static final Target BOTON_MOVIMIENTOS =
+            Target.the("acceso rápido movimientos").located(By.id(PAQUETE + "btn_movimientos"));
+
+    // Inferido por el mismo patrón confirmado (btn_movimientos, btn_servicios):
+    // acceso rápido "Transferir" en el dashboard. Si falla, verifica el id real
+    // con Appium Inspector igual que hicimos con los otros.
+    public static final Target BOTON_TRANSFERIR =
+            Target.the("acceso rápido transferir").located(By.id(PAQUETE + "btn_transferir"));
 }

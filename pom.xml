@@ -184,7 +184,14 @@
                         <include>**/*Runner.java</include>
                     </includes>
                     <systemPropertyVariables>
-                        <tags>${tags}</tags>
+                        <!--
+                          IMPORTANTE: cucumber-junit-platform-engine filtra escenarios leyendo el
+                          parametro de configuracion "cucumber.filter.tags" (via propiedad de
+                          sistema de la JVM), NO una propiedad llamada "tags". La clave "tags" de
+                          abajo no la lee nadie, asi que -Dtags="@login" nunca filtraba nada y
+                          Cucumber ejecutaba TODOS los .feature del proyecto en cada corrida.
+                        -->
+                        <cucumber.filter.tags>${tags}</cucumber.filter.tags>
                     </systemPropertyVariables>
                     <!--
                       El cliente HTTP de Selenium abre un Selector y en Windows el JDK lo
